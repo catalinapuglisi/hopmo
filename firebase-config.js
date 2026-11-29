@@ -1,4 +1,4 @@
-// Firebase web settings for Inkstone. These are public by design; access is
+// Firebase web settings for Hopmo. These are public by design; access is
 // protected by Firebase sign-in and the Firestore security rules.
 export const firebaseConfig = {
   apiKey: 'AIzaSyA8wE-TPeb2x3udlnOND0U3rfbtGcIjbQI',

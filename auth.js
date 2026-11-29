@@ -1,7 +1,7 @@
-// Inkstone sign-in and progress sync for the phone app and the hosted web version.
+// Hopmo sign-in and progress sync for the phone app and the hosted web version.
 // Uses Firebase Authentication (Apple, Google, email + password) and Cloud Firestore.
-// The page (index.html) looks for window.InkstoneAuth and listens for the
-// "inkstone-auth" event, so this file is all it needs.
+// The page (index.html) looks for window.HopmoAuth and listens for the
+// "hopmo-auth" event, so this file is all it needs.
 //
 // Fill in firebase-config.js before building. See README.md.
 
@@ -86,9 +86,9 @@ async function signOut() {
   await fbSignOut(auth);
 }
 
-window.InkstoneAuth = { apple: APPLE_ENABLED, signIn, signInEmail, resetPassword, pull, push, signOut, user: () => toUser(current) };
+window.HopmoAuth = { apple: APPLE_ENABLED, signIn, signInEmail, resetPassword, pull, push, signOut, user: () => toUser(current) };
 onAuthStateChanged(auth, u => {
   current = u;
-  window.dispatchEvent(new Event('inkstone-auth'));
+  window.dispatchEvent(new Event('hopmo-auth'));
 });
-window.dispatchEvent(new Event('inkstone-auth'));
+window.dispatchEvent(new Event('hopmo-auth'));
