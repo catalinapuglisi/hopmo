@@ -1794,7 +1794,7 @@ function onbDots(k){const st=['welcome','how','pinyin','goal'],n=st.indexOf(k)+1
 function openOnb(){show('onb');renderOnb()}
 function renderOnb(){const e=$('#onbIn'),a=!!AUTH();let h='';
  if(onbStep==='signin')h=`<div class="omo">${mo('wave',110)}</div><h1>Save your progress</h1><p class="sub">Sign in and your lessons, words and day run follow you to any device.</p>
-  <div class="sso"><button class="ssob apple" data-sso="apple" ${a?'':'disabled'}>${APPLE}<span>Continue with Apple</span></button><button class="ssob goog" data-sso="google" ${a?'':'disabled'}>${GOOG}<span>Continue with Google</span></button>
+  <div class="sso">${(!a||AUTH().apple)?`<button class="ssob apple" data-sso="apple" ${a?'':'disabled'}>${APPLE}<span>Continue with Apple</span></button>`:''}<button class="ssob goog" data-sso="google" ${a?'':'disabled'}>${GOOG}<span>Continue with Google</span></button>
   <button class="ssob mail" data-email="create">${MAIL}<span>Continue with email</span></button>
   ${a?'':'<p class="hint" style="text-align:center;margin:0">Accounts arrive with the Inkstone phone app. In this preview, continue as a guest.</p>'}
   <button class="ssob guest" data-sso="guest"><span>Continue as a guest</span></button><p class="hint" style="text-align:center;margin:0">As a guest, progress stays on this device. You can sign in later from Progress.</p></div>`;
@@ -1900,5 +1900,5 @@ renderHome();pickVoice();initCloud();if(!S.onb){onbStep='signin';openOnb()}
 try{document.fonts.load(FONT(40),ALL.map(w=>w.h).join('')+Object.keys(CN).join(''))}catch(e){}
 }
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script></body>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script><script type="module" src="auth.js"></script></body>
 </html>
