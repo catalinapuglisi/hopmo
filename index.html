@@ -303,6 +303,44 @@ select.sel{width:100%;font:500 15px Outfit,system-ui,sans-serif;padding:11px 16p
 @media(max-width:1100px){.desk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:900px){.ngrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.desk{grid-template-columns:minmax(0,1fr)}.meta span{padding:5px 10px;font-size:14px}.logo b{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.mem{grid-template-columns:repeat(2,minmax(0,1fr))}.mc{aspect-ratio:2/1}.keys{display:none}.tcard{padding:22px 20px 82px}.tcard.story{padding-bottom:22px}}
+
+/* ---- Desktop & tablet layout ---- */
+.rail{display:none}
+.navlogo{display:none}
+@media(min-width:700px) and (max-width:1023px){.band,.top{max-width:640px}.lhead,.stage,.actin{max-width:620px}}
+@media(min-width:1024px){
+ body:has(#tabbar:not([hidden])){padding-left:244px}
+ .tabbar{left:0;top:0;bottom:0;transform:none;width:244px;max-width:none;flex-direction:column;gap:6px;padding:22px 16px;border-radius:0;background:rgba(32,29,38,.96);border-right:1px solid var(--line);box-shadow:none;justify-content:flex-start}
+ .tabbar .navlogo{display:flex;align-items:center;gap:10px;padding:4px 10px 22px;font:800 22px Outfit,system-ui,sans-serif;color:var(--ink)}
+ .tabbar .navlogo .seal{width:40px;height:40px;font-size:24px}
+ .tabbar button{flex:none;display:flex;align-items:center;justify-items:start;gap:14px;padding:12px 16px;border-radius:14px;font-size:16px;min-height:52px;text-align:left}
+ .tabbar button:hover{background:var(--panel2);color:var(--ink)}
+ .tabbar button.on{background:var(--red);color:#fff}
+ .tabbar span{font-size:16px!important}
+ body:has(#tabbar:not([hidden])) .top .logo{visibility:hidden}
+ .top{max-width:1120px;padding:16px 28px}
+ #home{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;max-width:1120px;margin:0 auto;padding:0 28px;align-items:start}
+ #home>.tab{grid-column:1;grid-row:1;max-width:720px;width:100%;margin:0 auto;padding-bottom:60px}
+ #home>.tab.wide{max-width:none}
+ .rail{display:grid;gap:16px;grid-column:2;grid-row:1;position:sticky;top:18px;padding-top:18px}
+ #home:has(#tab-me:not([hidden])){grid-template-columns:minmax(0,1fr)}
+ #home:has(#tab-me:not([hidden])) .rail{display:none}
+ #tab-me .desk{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #home>#tab-me{max-width:1060px}
+ #tab-me .lvcard{margin:0}
+ #btn{max-width:none}
+ .rail .lvcard{margin:0;cursor:pointer}
+ .rail h3{margin:0 0 10px;font-size:15px;color:var(--mute);font-weight:700;letter-spacing:.03em}
+ .rail .rstat{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px}.rail .rstat b{font-size:22px}
+ .rail .prog{margin:6px 0 4px}
+ .rail .btn{width:100%}
+ .rail .chip{width:100%}
+ .secs{flex-wrap:wrap;overflow:visible;margin:2px 0 10px;padding:2px 0 4px}
+ .lhead,.stage,.actin{max-width:680px}
+ .stage{font-size:17px}
+ .album{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+}
+@media(min-width:1024px) and (hover:hover){.tile:not(:disabled):hover{transform:translateY(-2px)}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body>
@@ -349,8 +387,15 @@ select.sel{width:100%;font:500 15px Outfit,system-ui,sans-serif;padding:11px 16p
       <div class="box"><h2>Sound check</h2><p class="muted" id="vName" style="margin:0 0 12px"></p><button class="btn full" id="vTest">Play a test sentence</button></div>
     </div>
   </section>
+  <aside class="rail" id="rail" aria-label="Your day">
+    <button class="box lvcard" id="railLv" aria-label="See your level"></button>
+    <div class="box"><h3>TODAY</h3><div class="rstat"><span><b id="rInk">0</b> / <span id="rGoal">30</span> ink</span><span class="muted" style="margin:0" id="rRun"></span></div><div class="prog"><i id="rBar" style="width:0"></i></div><p class="muted" id="rTip" style="margin:6px 0 0"></p></div>
+    <div class="box"><h3>KEEP GOING</h3><p style="margin:0 0 12px" id="rNext"></p><button class="btn" id="rGo">Continue</button></div>
+    <div class="box"><h3>ACCOUNT</h3><p class="muted" id="rAcct" style="margin:0 0 12px"></p><button class="chip" id="rAcctBtn"></button></div>
+  </aside>
 </main>
 <nav class="tabbar" id="tabbar" aria-label="Sections">
+  <div class="navlogo"><span class="seal brush">墨</span>Inkstone</div>
   <button data-go="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c4-1 4-6 8-7s4-6 8-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 4"/><circle cx="4" cy="20" r="2.4" fill="currentColor"/><circle cx="12" cy="13" r="2.4" fill="currentColor"/><circle cx="20" cy="6" r="2.4" fill="currentColor"/></svg><span>Learn</span></button>
   <button data-go="pinyin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3-6 5 4 8-2s5 4 10-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Pinyin</span></button>
   <button data-go="chars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M12 4v16M6 13c2 3 4 4 6 4s4-1 6-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Characters</span></button>
@@ -1135,6 +1180,7 @@ function renderHome(){rollDay();
  $('#moHome').innerHTML=mo('wave',84);$('#moLine').textContent=rnd(CHEER);
  const mk=Object.keys(S.mis).filter(h=>BY[h]).sort((a,b)=>S.mis[b]-S.mis[a]);$('#misGo').disabled=!mk.length;
  $('#misTxt').textContent=mk.length?'Words you got wrong recently. Get one right here and it leaves the list.':'Nothing here yet. Words you miss in lessons will collect here.';
+ renderRail();
  $('#misList').innerHTML=mk.slice(0,12).map(h=>`<button class="ex" data-say="${h}"><span class="hz">${h}</span><span>${pyHTML(BY[h].p)}</span><em>${esc(BY[h].m)} · missed ${S.mis[h]}×</em></button>`).join('');
  setTab(S.tab)}
 $('#home').onclick=e=>{const sp=e.target.closest('[data-secpick]');if(sp&&!sp.disabled){S.sec=+sp.dataset.secpick;save();renderHome();return}
@@ -1777,9 +1823,23 @@ async function signIn(kind){
  if(kind==='guest'){S.acct='guest';save();return true}
  const a=AUTH();if(!a){toast('Apple and Google sign-in come with the phone app');return false}
  try{return await finishSignIn(await a.signIn(kind))}catch(e){toast(e&&e.code==='auth/popup-closed-by-user'?'Sign-in cancelled':authMsg(e));return false}}
+/* desktop side panel */
+function renderRail(){if(!$('#rail'))return;const b=levelOf(S.ink),run=liveRun();
+ $('#railLv').innerHTML=`<span class="lvmini brush">第<b>${b.n}</b>级</span><span class="dlt"><b>Level ${b.n}</b><span class="dlbar"><i style="width:${Math.round(100*b.pct)}%"></i></span><small>${b.into} / ${b.need} ink to level ${b.n+1}</small></span>`;
+ $('#rInk').textContent=S.dayInk;$('#rGoal').textContent=S.goal;$('#rBar').style.width=Math.min(100,Math.round(100*S.dayInk/S.goal))+'%';
+ $('#rRun').textContent=run?`🔥 ${run}-day run`:'';
+ $('#rTip').textContent=S.dayInk>=S.goal?'Daily goal reached. 太好了!':`${S.goal-S.dayInk} more ink to reach today's goal.`;
+ const c=document.querySelector('#learnPath .tile.cur');
+ $('#rNext').innerHTML=c?`<b>${esc(c.querySelector('.tt b').textContent)}</b><br><span class="muted" style="margin:0">${esc(c.querySelector('.tt small').textContent)}</span>`:'Pick any chapter on the trail.';
+ $('#rGo').disabled=!c;
+ $('#rAcct').textContent=S.acct==='app'?`Signed in${ACCT.name?' as '+ACCT.name:''}.`:'Guest: progress stays on this device.';
+ $('#rAcctBtn').textContent=S.acct==='app'?'Sign out':'Sign in to save progress'}
+$('#railLv').onclick=()=>showLevel(S.ink,false);
+$('#rGo').onclick=()=>{setTab('learn');const c=document.querySelector('#learnPath .tile.cur');if(c)c.click()};
+$('#rAcctBtn').onclick=()=>{$('#acctBtn').click();renderRail()};
 function renderAcct(){const t=$('#acctTxt');if(!t)return;
  t.textContent=S.acct==='app'?`Signed in${ACCT.name?' as '+ACCT.name:''}. Progress syncs across your devices.`:'Guest: progress is saved on this device only.';
- $('#acctBtn').textContent=S.acct==='app'?'Sign out':'Sign in to save progress'}
+ $('#acctBtn').textContent=S.acct==='app'?'Sign out':'Sign in to save progress';if(typeof renderRail==='function')renderRail()}
 $('#acctBtn').onclick=()=>{if(S.acct==='app'){if(AUTH())AUTH().signOut();S.acct='guest';save();renderAcct();toast('Signed out. Progress stays on this device.')}else{onbStep='signin';onbOnly=true;openOnb()}};
 $('#onbBtn').onclick=()=>{onbOnly=false;onbStep='welcome';openOnb()};
 $('#placeBtn').onclick=()=>startPlacement();

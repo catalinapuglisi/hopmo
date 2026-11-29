@@ -1,5 +1,5 @@
 // Offline support: the app shell, audio and stroke data are cached after the first visit.
-const VERSION = '1795927754849';
+const VERSION = '1795928198582';
 const CORE = ["./","index.html","manifest.webmanifest","icons/icon-192.png","audio/index.json"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open('ink-' + VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
